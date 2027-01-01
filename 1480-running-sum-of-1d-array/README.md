@@ -6,8 +6,8 @@
 | **Tags** | `Array`, `Prefix Sum` |
 | **Language** | python3 |
 | **Runtime** | 0 ms |
-| **Memory** | 19.6 MB |
-| **Synced** | 2027-01-01T15:50:19.316Z |
+| **Memory** | 19.5 MB |
+| **Synced** | 2027-01-01T15:57:50.419Z |
 
 ## Links
 
