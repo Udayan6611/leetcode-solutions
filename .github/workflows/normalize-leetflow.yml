@@ -16,8 +16,13 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           ref: main
+          fetch-depth: 0
+      - name: Test normalization
+        run: python3 -B .github/leetflow/test_normalize.py
       - name: Normalize generated folders
-        run: python3 .github/leetflow/normalize.py
+        env:
+          LEETFLOW_BEFORE: ${{ github.event.before }}
+        run: python3 -B .github/leetflow/normalize.py
       - name: Commit corrections without rewriting history
         run: |
           if [ -z "$(git status --porcelain)" ]; then
@@ -29,3 +34,4 @@ jobs:
           git add -A
           git commit -m "Normalize LeetFlow public problem IDs"
           git push origin HEAD:main
+
